@@ -1,0 +1,304 @@
+/* Global styles for Finance Elite Assist */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+:root{
+  --brand: #16a34a; /* green-600 */
+  --brand-dark: #12743a;
+  --muted: #6b7280;
+}
+
+html,body{
+  height:100%;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* Container utility to center and limit width */
+.container{ max-width:1200px; margin-left:auto; margin-right:auto; padding-left:1rem; padding-right:1rem }
+
+/* Typography polish */
+body{ color:#0f172a; line-height:1.6 }
+h1,h2,h3{ color:#0b1220 }
+h1{ font-size:clamp(1.6rem,2.6vw,2.5rem); line-height:1.1 }
+h2{ font-size:clamp(1.25rem,2vw,1.75rem) }
+
+
+/* small utility tweaks to complement Tailwind */
+nav a{ color:inherit; text-decoration:none }
+img{ max-width:100%; height:auto; display:block }
+
+.brand{ color:var(--brand) }
+.btn-brand{ background:var(--brand); color:white }
+.btn-brand:hover{ background:var(--brand-dark) }
+
+.card-shadow{ box-shadow: 0 6px 18px rgba(15,23,42,0.08); }
+
+/* responsive tweaks */
+@media (max-width:640px){
+  nav ul{ display:none }
+  .hero-title{ font-size:1.6rem }
+}
+
+/* Navigation responsive + hamburger */
+.nav-toggle{ display:none; background:transparent; border:0; font-size:1.25rem }
+.nav-left{ display:flex; gap:1rem; align-items:center }
+.nav-menu{ display:flex; gap:1rem; align-items:center }
+
+@media (max-width:900px){
+  .nav-toggle{ display:inline-flex }
+  .nav-menu{ display:none }
+  .nav-menu.open{ display:flex; position:absolute; top:64px; left:0; right:0; background:white; flex-direction:column; padding:0.5rem 1rem; box-shadow:0 6px 16px rgba(2,6,23,0.08) }
+  .nav-menu.open a{ padding:0.5rem 0 }
+}
+
+/* Improved buttons */
+.btn{ display:inline-flex; align-items:center; gap:0.5rem; padding:0.5rem 0.9rem; border-radius:8px; transition:transform .12s ease, box-shadow .12s ease }
+.btn:active{ transform:translateY(1px) }
+
+/* Footer polish */
+footer{ border-top:1px solid #0f172a1a; padding-top:1.25rem }
+
+/* Hero improvements */
+.hero-img{ width:100%; height:clamp(220px,36vh,480px); object-fit:cover }
+.hero-overlay{ background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.45)) }
+
+/* Help section */
+.help-section{ margin-top:2.5rem }
+.help-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1rem }
+.help-card{ background:#fff; padding:1rem; border-radius:8px; box-shadow:0 6px 18px rgba(2,6,23,0.04) }
+.help-card h4{ margin-bottom:0.5rem }
+.help-cta{ display:flex; gap:0.5rem; align-items:center }
+.help-chat-toggle{ padding:0.5rem 0.75rem; border-radius:8px; background:var(--brand); color:#fff; border:0 }
+.help-kb{ display:flex; flex-direction:column; gap:0.5rem }
+
+/* small chat box */
+.chat-box{ position:fixed; right:1rem; bottom:1rem; width:320px; max-width:90%; background:#fff; border-radius:10px; box-shadow:0 10px 30px rgba(2,6,23,0.12); display:none; z-index:60; overflow:hidden }
+.chat-header{ background:var(--brand); color:#fff; padding:0.75rem 1rem; display:flex; justify-content:space-between; align-items:center }
+.chat-messages{ max-height:220px; overflow:auto; padding:0.75rem 1rem; background:#f8faf9 }
+.chat-input{ display:flex; gap:0.5rem; padding:0.5rem; border-top:1px solid #eef2f7 }
+.chat-input input{ flex:1; padding:0.5rem; border-radius:8px; border:1px solid #e6e9ee }
+.chat-input button{ padding:0.45rem 0.7rem; border-radius:8px; background:var(--brand); color:#fff; border:0 }
+
+@media (max-width:768px){
+  .help-grid{ grid-template-columns:1fr }
+}
+
+
+/* Savings calculator styles */
+.calc-container{ max-width:900px; margin:2rem auto; padding:1.25rem; }
+.calc-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1rem }
+.calc-input{ width:100%; padding:0.6rem 0.75rem; border:1px solid #e5e7eb; border-radius:8px }
+.calc-btn{ padding:0.6rem 0.9rem; border-radius:8px; background:var(--brand); color:#fff; border:none }
+.calc-result{ background:#fff; padding:1rem; border-radius:8px; box-shadow:0 6px 18px rgba(15,23,42,0.04) }
+
+@media (max-width:768px){
+  .calc-grid{ grid-template-columns:1fr }
+  .hero-title{ font-size:1.8rem }
+}
+
+/* FAQ / Accordion */
+.faq-wrap{ max-width:900px; margin:2rem auto; padding:1rem }
+.faq-item{ background:#fff; border-radius:8px; margin-bottom:0.75rem; box-shadow:0 4px 12px rgba(2,6,23,0.04); overflow:hidden }
+.faq-btn{ width:100%; text-align:left; padding:1rem 1rem; background:transparent; border:0; display:flex; justify-content:space-between; align-items:center; font-weight:600 }
+.faq-btn:focus{ outline:3px solid rgba(21,128,61,0.18); }
+.faq-panel{ padding:0 1rem 1rem 1rem; color:var(--muted); line-height:1.5; display:none }
+.faq-open .faq-panel{ display:block }
+.faq-icon{ transition:transform .25s ease }
+.faq-open .faq-icon{ transform:rotate(45deg) }
+
+@media (max-width:640px){
+  .faq-wrap{ padding:0.5rem }
+}
+
+/* Contact form tweaks */
+.contact-form .calc-input{ border-radius:8px; border:1px solid #e6e9ee }
+.contact-form button.calc-btn{ min-width:140px }
+.contact-form #contactAlert{ padding:0.75rem; border-radius:6px }
+.contact-success{ background:linear-gradient(90deg,#ecfdf5,#dcfce7); color:var(--brand-dark); border:1px solid rgba(16,185,129,0.12) }
+.contact-error{ background:#fff7ed; color:#9a3412; border:1px solid rgba(234,88,12,0.08) }
+
+
+/* ----------------------------- */
+/* AI-inspired stylish theme     */
+/* ----------------------------- */
+
+:root{
+  --accent-2: #0ea5a1; /* teal */
+  --bg-soft: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  --glass: rgba(255,255,255,0.65);
+  --glass-border: rgba(15,23,42,0.06);
+  --muted-2: #4b5563;
+}
+
+body{ background:var(--bg-soft); }
+
+/* hero gradient headline */
+.hero-title{
+  background: linear-gradient(90deg, #ffffff 0%, #e6fffa 30%, #e6f3ff 70%); /* subtle */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: floatText 6s ease-in-out infinite;
+}
+
+/* Skip-link */
+.skip-link{ position:absolute; left:12px; top:8px; background:#061627; color:#fff; padding:0.5rem 0.75rem; border-radius:6px; z-index:80; transform:translateY(-120%); transition:transform .18s ease }
+.skip-link:focus, .skip-link:hover{ transform:translateY(0); outline:none }
+
+/* Logo */
+.site-logo{ display:inline-flex; align-items:center; gap:0.6rem; text-decoration:none }
+.site-logo svg{ width:40px; height:40px }
+.site-title{ font-weight:800; font-size:1.05rem }
+
+/* Footer columns */
+.site-footer{ display:flex; gap:2rem; flex-wrap:wrap; justify-content:space-between; max-width:1200px; margin:0 auto; padding:2rem 1rem }
+.site-footer .col{ min-width:180px }
+.site-footer a{ color:rgba(255,255,255,0.9); text-decoration:none }
+.site-footer small{ color:rgba(255,255,255,0.7) }
+@keyframes floatText{
+  0%,100%{ transform:translateY(0) }
+  50%{ transform:translateY(-6px) }
+}
+
+/* modern cards: glassy surface + soft hover */
+.rounded-xl.p-6, .bg-white.p-6, .bg-white.p-4, .bg-white.p-5{
+  background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.95));
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(6px) saturate(120%);
+  transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s ease;
+}
+.rounded-xl.p-6:hover, .bg-white.p-6:hover{ transform: translateY(-6px); box-shadow: 0 20px 40px rgba(2,6,23,0.08); }
+
+/* Buttons: modern, pill, soft shadows */
+.btn-brand{ background:linear-gradient(180deg,var(--brand),var(--brand-dark)); box-shadow: 0 8px 20px rgba(16,185,129,0.12); padding:0.6rem 0.9rem; border-radius:999px; }
+.btn-brand:hover{ transform:translateY(-2px); box-shadow: 0 14px 30px rgba(16,185,129,0.16); }
+.btn{ border-radius:999px; padding:0.5rem 0.85rem; box-shadow:0 6px 18px rgba(2,6,23,0.06); }
+
+/* subtle icon-like accent for headings */
+h2::after{ content:''; display:inline-block; width:36px; height:4px; margin-left:12px; vertical-align:middle; border-radius:6px; background:linear-gradient(90deg,var(--brand),var(--accent-2)); }
+
+/* articles/cards layout tweaks */
+article.bg-white{ padding:1.25rem; border-radius:12px; transition:transform .22s ease, box-shadow .22s ease }
+article.bg-white:hover{ transform:translateY(-8px); box-shadow:0 24px 60px rgba(2,6,23,0.08) }
+
+/* testimonials: softened pill avatars and slider hint */
+.testimonial-avatar{ width:56px; height:56px; border-radius:999px; background:linear-gradient(135deg,#fff,#f8fafc); box-shadow:0 6px 18px rgba(2,6,23,0.06); display:inline-flex; align-items:center; justify-content:center }
+.testimonials-grid{ gap:1.2rem }
+
+/* floating CTA */
+.fab{ position:fixed; right:1rem; bottom:1rem; width:56px; height:56px; border-radius:999px; background:linear-gradient(180deg,var(--brand),var(--brand-dark)); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 18px 50px rgba(16,185,129,0.14); z-index:70 }
+.fab:active{ transform:translateY(1px) }
+
+/* Social icons in footer */
+.site-footer .socials{ display:flex; gap:10px; align-items:center }
+.site-footer .socials a{ display:inline-flex; width:40px; height:40px; align-items:center; justify-content:center; background:rgba(255,255,255,0.06); border-radius:8px; transition:transform .12s ease, background .12s ease }
+.site-footer .socials a svg{ width:18px; height:18px; display:block }
+.site-footer .socials a:hover{ transform:translateY(-3px); background:rgba(255,255,255,0.12) }
+
+/* focus states for accessibility */
+a:focus, button:focus, input:focus, select:focus, textarea:focus{ outline:3px solid rgba(22,163,74,0.12); outline-offset:2px }
+
+/* responsive polish */
+@media (max-width:640px){
+  .container{ padding-left:0.75rem; padding-right:0.75rem }
+  .hero-title{ font-size:1.4rem }
+}
+
+/* Image sharpening and Ken Burns animation */
+.img-sharp{
+  image-rendering: auto;
+  -webkit-font-smoothing:antialiased;
+  -webkit-backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+  filter: contrast(1.04) saturate(1.06) brightness(0.99);
+}
+
+.kenburns{
+  transform-origin: center center;
+  animation: kenburns 12s ease-in-out infinite;
+}
+@keyframes kenburns{
+  0%{ transform: scale(1) translateY(0) }
+  50%{ transform: scale(1.06) translateY(-3px) }
+  100%{ transform: scale(1) translateY(0) }
+}
+
+/* Optional subtle fade for slides when changing (keeps slide motion crisp) */
+.slideshow .slide img{ transition:opacity 0.6s ease, transform 12s ease-in-out; display:block }
+.slide-hidden{ opacity:0; pointer-events:none }
+.slide-visible{ opacity:1 }
+
+
+/* ----------------------------- */
+/* Slideshow / Carousel Styles   */
+/* ----------------------------- */
+.slideshow{ position:relative; width:100%; max-width:1100px; margin:2rem auto; overflow:hidden; border-radius:12px }
+.slideshow .slides{ display:flex; transition:transform 0.6s cubic-bezier(.22,.9,.22,1); will-change:transform }
+.slideshow .slide{ min-width:100%; flex-shrink:0; display:block; position:relative }
+.slideshow .slide img{ width:100%; height:420px; object-fit:cover; display:block }
+.slideshow .slide .caption{ position:absolute; left:1.25rem; bottom:1.25rem; background:rgba(0,0,0,0.45); color:#fff; padding:0.6rem 0.9rem; border-radius:8px }
+
+/* caption glass style for better readability */
+.slideshow .slide .caption{
+  background: linear-gradient(90deg, rgba(2,6,23,0.65), rgba(2,6,23,0.45));
+  backdrop-filter: blur(6px) saturate(120%);
+  font-weight:600;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.12);
+}
+
+/* slide image presentation */
+.slideshow .slide img{ border-radius:8px; transform-origin:center; display:block }
+.slideshow .slide .caption small{ display:block; font-weight:400; font-size:0.85rem; color:rgba(255,255,255,0.85); margin-top:4px }
+
+/* reduce animation on mobile for performance */
+@media (max-width:640px){
+  .kenburns{ animation-duration:20s }
+}
+
+.slideshow .controls{ position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); display:flex; justify-content:space-between; pointer-events:none }
+.slideshow .controls button{ pointer-events:auto; background:rgba(255,255,255,0.85); border:0; width:44px; height:44px; border-radius:999px; margin:0 0.5rem; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(2,6,23,0.06) }
+.slideshow .controls button:hover{ transform:translateY(-3px) }
+
+.slideshow .indicators{ position:absolute; left:50%; transform:translateX(-50%); bottom:12px; display:flex; gap:8px }
+.slideshow .indicators button{ width:10px; height:10px; border-radius:999px; border:0; background:rgba(255,255,255,0.6) }
+.slideshow .indicators button.active{ background:linear-gradient(90deg,var(--brand),var(--accent-2)); box-shadow:0 6px 18px rgba(16,185,129,0.12) }
+
+@media (max-width:768px){
+  .slideshow .slide img{ height:260px }
+  .slideshow{ margin:1.25rem auto }
+}
+
+/* Favorites (heart/star) buttons on cards */
+.card-fav-actions{ position:relative }
+.card-fav-actions .fav-actions{ position:absolute; top:12px; right:12px; display:flex; gap:8px }
+.fav-btn{ background:rgba(255,255,255,0.9); border:0; width:40px; height:40px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(2,6,23,0.06); cursor:pointer; transition:transform .12s ease, box-shadow .12s ease }
+.fav-btn:hover{ transform:translateY(-3px) }
+.fav-btn svg{ width:18px; height:18px; display:block }
+.fav-btn[aria-pressed="true"]{ background:linear-gradient(90deg,var(--brand),var(--accent-2)); color:#fff }
+.fav-btn.heart[aria-pressed="true"] svg path{ fill:#fff }
+.fav-btn.star[aria-pressed="true"] svg path{ fill:#fff }
+
+/* simple toast for feedback */
+.toast-fav{ position:fixed; right:1rem; bottom:6.5rem; background:#0b1220; color:#fff; padding:0.6rem 0.9rem; border-radius:8px; box-shadow:0 10px 30px rgba(2,6,23,0.18); z-index:80; opacity:0; transform:translateY(10px); transition:opacity .18s ease, transform .18s ease }
+.toast-fav.show{ opacity:1; transform:translateY(0) }
+
+/* Newsletter subscribe modal + subscribe FAB */
+.modal-backdrop{ position:fixed; inset:0; background:rgba(2,6,23,0.45); display:flex; align-items:center; justify-content:center; z-index:120 }
+.modal{ background:#fff; border-radius:12px; padding:1.25rem; width:min(560px,94%); box-shadow:0 20px 60px rgba(2,6,23,0.18); }
+.modal h3{ margin-bottom:0.5rem }
+.modal p{ color:var(--muted); margin-bottom:1rem }
+.modal .modal-actions{ display:flex; gap:0.5rem; justify-content:flex-end; margin-top:0.75rem }
+.modal .calc-input{ width:100%; }
+.modal .modal-close{ background:transparent; border:0; font-size:1.2rem; position:absolute; right:1rem; top:1rem }
+
+/* Subscribe FAB (separate from chat FAB) */
+.fab-sub{ position:fixed; right:1rem; bottom:5.25rem; width:48px; height:48px; border-radius:999px; background:linear-gradient(180deg,var(--accent-2),var(--brand)); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 14px 36px rgba(16,185,129,0.14); z-index:80 }
+.fab-sub:hover{ transform:translateY(-3px) }
+
+@media (max-width:640px){
+  .modal{ padding:1rem }
+  .fab-sub{ width:44px; height:44px; right:0.75rem; bottom:5rem }
+}
+
+
+
+

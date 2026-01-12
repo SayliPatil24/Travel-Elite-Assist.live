@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Compare Cards - Travel Elite Assist.live</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2316a34a'/%3E%3C/svg%3E">
+</head>
+
+<body class="bg-gray-100">
+
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <nav class="bg-white shadow-md py-3 px-6 fixed top-0 w-full z-20">
+        <div class="container flex items-center justify-between">
+            <a href="index.html" class="site-logo">
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="g1" x1="0" x2="1">
+                            <stop offset="0" stop-color="#16a34a"/>
+                            <stop offset="1" stop-color="#0ea5a1"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="12" fill="url(#g1)" />
+                    <path d="M18 38c6-8 28-6 28-18" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+                </svg>
+                <span class="site-title">Travel Elite Assist.live</span>
+            </a>
+
+            <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+
+            <div class="nav-menu" role="navigation" aria-label="Main menu">
+                <a href="index.html" class="hover:text-[var(--brand)]">Home</a>
+                <a href="cards.html" class="hover:text-[var(--brand)]">Credit Cards</a>
+                <a href="compare.html" class="hover:text-[var(--brand)]">Compare</a>
+                <a href="contact.html" class="hover:text-[var(--brand)]">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div style="height:64px"></div>
+
+    <main id="main-content" class="pt-6 px-4 md:px-20">
+
+        <h2 class="text-3xl font-bold text-center mt-6">Compare Credit Cards</h2>
+
+        <div class="max-w-xl mx-auto mt-6 bg-white p-6 rounded shadow">
+
+    <label>Select Card 1</label>
+    <select id="card1" class="w-full border p-2 mt-2">
+        <option value="regalia">HDFC Regalia</option>
+        <option value="elite">SBI Elite</option>
+    </select>
+
+    <label class="mt-4 block">Select Card 2</label>
+    <select id="card2" class="w-full border p-2 mt-2">
+        <option value="elite">SBI Elite</option>
+        <option value="regalia">HDFC Regalia</option>
+    </select>
+
+    <button onclick="compareCards()" class="btn-brand w-full mt-4 p-3 rounded">
+        Compare
+    </button>
+</div>
+
+<div id="result" class="max-w-3xl mx-auto mt-6"></div>
+
+<script>
+const cards = {
+    regalia: {
+        name: "HDFC Regalia",
+        fee: "₹2500",
+        lounge: "16 visits / year",
+        rewards: "4 points / ₹150"
+    },
+    elite: {
+        name: "SBI Elite",
+        fee: "₹4999",
+        lounge: "12 visits / year",
+        rewards: "5 points / ₹150"
+    }
+};
+
+function compareCards() {
+    let c1 = cards[document.getElementById("card1").value];
+    let c2 = cards[document.getElementById("card2").value];
+
+    document.getElementById("result").innerHTML = `
+        <table class="w-full bg-white shadow rounded-lg">
+            <tr class="bg-blue-600 text-white">
+                <th class="p-3">Feature</th>
+                <th class="p-3">${c1.name}</th>
+                <th class="p-3">${c2.name}</th>
+            </tr>
+
+            <tr><td class="p-3">Annual Fee</td><td class="p-3">${c1.fee}</td><td class="p-3">${c2.fee}</td></tr>
+            <tr><td class="p-3">Lounge Access</td><td class="p-3">${c1.lounge}</td><td class="p-3">${c2.lounge}</td></tr>
+            <tr><td class="p-3">Rewards</td><td class="p-3">${c1.rewards}</td><td class="p-3">${c2.rewards}</td></tr>
+        </table>
+    `;
+}
+</script>
+
+    </main>
+
+    <footer class="site-footer bg-surface text-muted py-12 mt-12">
+        <div class="container grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h4 class="font-semibold mb-2">About</h4>
+                <p class="text-sm">Travel Elite Assist.live helps you pick the right credit card and savings products.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-2">Resources</h4>
+                <ul class="text-sm space-y-1">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="cards.html">Credit Cards</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-2">Contact</h4>
+                <p class="text-sm">support@finance-elite.example</p>
+            </div>
+        </div>
+        <div class="container mt-8 text-center text-sm text-muted flex items-center justify-between gap-4">
+            <div>© <span id="year"></span> Travel Elite Assist.live — All rights reserved.</div>
+            <div class="socials">
+                <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#fff" stroke-width="1.2"/><path d="M16 11.37A4 4 0 1 1 12.63 8" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="6.5" r="0.5" fill="#fff"/></svg>
+                </a>
+                <a href="https://twitter.com/" target="_blank" rel="noopener" aria-label="Twitter">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 7.5c-.6.3-1.2.5-1.9.6.7-.4 1.2-1 1.4-1.8-.6.4-1.3.7-2 .9C16.4 6.5 15.3 6 14.1 6c-1.6 0-2.9 1.3-2.9 2.9 0 .2 0 .4.1.6C8.1 9.4 5.3 7.8 3.3 5.3c-.3.5-.5 1-.5 1.6 0 1.1.6 2 1.6 2.6-.5 0-1-.2-1.5-.4v.1c0 1.6 1.1 2.9 2.6 3.2-.3.1-.6.2-.9.2-.2 0-.4 0-.6-.1.4 1.2 1.5 2 2.8 2-1 .8-2.3 1.3-3.7 1.3H6c1.4.9 3.1 1.4 4.9 1.4 5.9 0 9.1-4.9 9.1-9.1v-.4c.6-.4 1.1-1 1.5-1.6-.5.2-1 .4-1.6.5z" stroke="#fff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <button id="openChat" class="fab" aria-label="Help">?</button>
+
+</body>
+</html>
